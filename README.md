@@ -1,12 +1,21 @@
 # @metasora/react-native-screen-utils
 
-Screen awake and brightness control modules for React Native navigation and maps.
+[![npm version](https://img.shields.io/npm/v/@metasora/react-native-screen-utils.svg)](https://www.npmjs.com/package/@metasora/react-native-screen-utils)
+[![CI](https://github.com/metasora/react-native-screen-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/metasora/react-native-screen-utils/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/@metasora/react-native-screen-utils.svg)](https://github.com/metasora/react-native-screen-utils/blob/main/LICENSE)
+[![platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android-lightgrey.svg)](https://github.com/metasora/react-native-screen-utils)
+
+Screen awake and brightness control for React Native, with React Navigation hooks out of the box.
+
+Built by [Metasora](https://github.com/metasora) · [metasora.com](https://metasora.com)
 
 ## Features
 
-- **ScreenAwake** — Prevent the screen from dimming or locking (keep-awake)
+- **ScreenAwake** — Prevent the screen from dimming or locking
 - **ScreenBrightness** — Set, get, and reset screen brightness
-- **React Hooks** — `useScreenAwake` and `useScreenBrightness` for automatic lifecycle management with React Navigation
+- **React Navigation Hooks** — `useScreenAwake` and `useScreenBrightness` for automatic lifecycle management
+- **Bridge Compatible** — Works with both Old and New Architecture via RN interop layer
+- **Zero Config** — Autolinking on both platforms, no native setup required
 
 ## Installation
 
@@ -32,40 +41,39 @@ cd ios && pod install
 
 ### Android
 
-No additional steps needed — autolinking handles it.
+No additional steps — autolinking handles everything.
 
 ## Usage
 
-### Low-level Modules
+### Screen Awake
 
 ```typescript
-import { activate, deactivate } from '@metasora/react-native-screen-utils';
-import { setBrightness, getBrightness, resetBrightness } from '@metasora/react-native-screen-utils';
+import { ScreenAwake } from '@metasora/react-native-screen-utils';
 
-// Keep screen awake
-activate();
-deactivate();
+ScreenAwake.activate();
+ScreenAwake.deactivate();
+```
 
-// Control brightness (0.0 - 1.0)
-setBrightness(1.0);
-const brightness = await getBrightness();
-resetBrightness(); // Reset to system default
+### Screen Brightness
+
+```typescript
+import { ScreenBrightness } from '@metasora/react-native-screen-utils';
+
+await ScreenBrightness.setBrightness(1.0);    // Max brightness
+const level = await ScreenBrightness.getBrightness();
+ScreenBrightness.resetBrightness();            // Restore system default
 ```
 
 ### React Navigation Hooks
 
-The hooks automatically activate on screen focus and deactivate on blur.
+Hooks activate on screen focus and clean up on blur automatically.
 
 ```typescript
 import { useScreenAwake, useScreenBrightness } from '@metasora/react-native-screen-utils';
 
-function NavigationScreen() {
-  // Keeps screen awake while this screen is focused
-  useScreenAwake();
-
-  // Sets brightness to max while this screen is focused,
-  // restores previous brightness on blur
-  useScreenBrightness();
+function MapScreen() {
+  useScreenAwake();         // Keep screen on while viewing
+  useScreenBrightness();    // Max brightness while focused, restores on blur
 
   return <MapView />;
 }
@@ -77,24 +85,24 @@ function NavigationScreen() {
 
 ### ScreenAwake
 
-| Function | Description |
-|----------|-------------|
-| `activate()` | Prevent screen from sleeping |
-| `deactivate()` | Allow screen to sleep normally |
+| Method | Description |
+|--------|-------------|
+| `activate()` | Prevent the screen from sleeping |
+| `deactivate()` | Allow the screen to sleep normally |
 
 ### ScreenBrightness
 
-| Function | Description |
-|----------|-------------|
-| `setBrightness(value: number)` | Set brightness (0.0 - 1.0) |
-| `getBrightness(): Promise<number>` | Get current brightness. Android returns -1 for system default |
+| Method | Description |
+|--------|-------------|
+| `setBrightness(value)` | Set brightness level (`0.0` – `1.0`) |
+| `getBrightness()` | Get current brightness. Android returns `-1` for system default |
 | `resetBrightness()` | Reset to system default brightness |
 
 ### Hooks
 
 | Hook | Description |
 |------|-------------|
-| `useScreenAwake()` | Keeps screen awake while screen is focused. Re-activates on app foreground |
+| `useScreenAwake()` | Keeps screen awake while the screen is focused. Re-activates on app foreground |
 | `useScreenBrightness()` | Sets max brightness while focused. Saves and restores previous brightness on blur |
 
 ## Requirements
@@ -103,6 +111,10 @@ function NavigationScreen() {
 - iOS 15.1+
 - Android API 24+
 
+## Contributing
+
+Contributions are welcome! Feel free to open an issue or submit a pull request.
+
 ## License
 
-MIT
+MIT © [Metasora](https://github.com/metasora)
