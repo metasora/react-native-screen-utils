@@ -24,4 +24,6 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
+      - run: echo "@metasora:registry=https://registry.npmjs.org/" > .npmrc
+
       - run: npm publish --provenance --access public
