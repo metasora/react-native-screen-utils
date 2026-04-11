@@ -1,6 +1,7 @@
 # @metasora/react-native-screen-utils
 
 [![npm version](https://img.shields.io/npm/v/@metasora/react-native-screen-utils.svg)](https://www.npmjs.com/package/@metasora/react-native-screen-utils)
+[![CI](https://github.com/metasora/react-native-screen-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/metasora/react-native-screen-utils/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/@metasora/react-native-screen-utils.svg)](https://github.com/metasora/react-native-screen-utils/blob/main/LICENSE)
 [![platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android-lightgrey.svg)](https://github.com/metasora/react-native-screen-utils)
 
