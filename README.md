@@ -9,7 +9,9 @@ Screen awake and brightness control for React Native, with React Navigation hook
 
 Built by [Metasora](https://github.com/metasora) · [metasora.com](https://metasora.com)
 
-## Use Case
+## Use Cases
+
+### Navigation & Maps
 
 When building navigation or map screens in React Native, users often need the screen to stay fully visible at maximum brightness — for example, following turn-by-turn directions while driving. This package handles that automatically:
 
@@ -17,6 +19,14 @@ When building navigation or map screens in React Native, users often need the sc
 - **Maximize brightness** while the navigation screen is active, then **restore the previous brightness** when the user leaves
 
 Just drop in the hooks and your navigation screen handles the rest.
+
+### QR Code & Barcode Scanning
+
+Bright screens scan faster. When users open a scanner screen, maximize brightness so the camera can read codes even in low-light environments — then restore their preferred brightness when they're done.
+
+### Media & Video Playback
+
+Prevent the screen from locking during video playback, live streams, or video calls without requiring users to manually adjust their device's auto-lock settings.
 
 ## Features
 
