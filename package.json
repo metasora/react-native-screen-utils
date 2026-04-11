@@ -1,5 +1,5 @@
 {
-  "name": "react-native-screen-utils",
+  "name": "@metasora/react-native-screen-utils",
   "version": "0.1.0",
   "description": "React Native screen awake and brightness control modules for navigation and maps",
   "main": "./lib/module/index.js",
@@ -73,6 +73,7 @@
     "android"
   ],
   "publishConfig": {
+    "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "react-native-builder-bob": {

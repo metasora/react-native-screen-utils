@@ -1,4 +1,4 @@
-# react-native-screen-utils
+# @metasora/react-native-screen-utils
 
 Screen awake and brightness control modules for React Native navigation and maps.
 
@@ -12,16 +12,16 @@ Screen awake and brightness control modules for React Native navigation and maps
 
 ```bash
 # npm
-npm install react-native-screen-utils
+npm install @metasora/react-native-screen-utils
 
 # yarn
-yarn add react-native-screen-utils
+yarn add @metasora/react-native-screen-utils
 
 # pnpm
-pnpm add react-native-screen-utils
+pnpm add @metasora/react-native-screen-utils
 
 # bun
-bun add react-native-screen-utils
+bun add @metasora/react-native-screen-utils
 ```
 
 ### iOS
@@ -39,8 +39,8 @@ No additional steps needed — autolinking handles it.
 ### Low-level Modules
 
 ```typescript
-import { activate, deactivate } from 'react-native-screen-utils';
-import { setBrightness, getBrightness, resetBrightness } from 'react-native-screen-utils';
+import { activate, deactivate } from '@metasora/react-native-screen-utils';
+import { setBrightness, getBrightness, resetBrightness } from '@metasora/react-native-screen-utils';
 
 // Keep screen awake
 activate();
@@ -57,7 +57,7 @@ resetBrightness(); // Reset to system default
 The hooks automatically activate on screen focus and deactivate on blur.
 
 ```typescript
-import { useScreenAwake, useScreenBrightness } from 'react-native-screen-utils';
+import { useScreenAwake, useScreenBrightness } from '@metasora/react-native-screen-utils';
 
 function NavigationScreen() {
   // Keeps screen awake while this screen is focused
