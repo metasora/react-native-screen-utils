@@ -19,8 +19,11 @@ jobs:
 
       - run: bun run build
 
-      - uses: JS-DevTools/npm-publish@v3
+      - uses: actions/setup-node@v4
         with:
-          token: ${{ secrets.NPM_TOKEN }}
-          access: public
-          provenance: true
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
