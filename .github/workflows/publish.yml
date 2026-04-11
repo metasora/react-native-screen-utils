@@ -19,8 +19,10 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
-      - run: npm ci
+      - uses: oven-sh/setup-bun@v2
 
-      - run: npm run build
+      - run: bun install --frozen-lockfile
+
+      - run: bun run build
 
       - run: npm publish --access public
