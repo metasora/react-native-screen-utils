@@ -1,0 +1,8 @@
+.github/
+docs/
+__tests__
+node_modules
+lib
+android/build
+ios/build
+*.tgz
