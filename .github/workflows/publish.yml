@@ -17,7 +17,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
 
       - run: npm i -g npm@latest
 
@@ -27,7 +26,6 @@ jobs:
 
       - run: bun run build
 
-      - name: Remove setup-node .npmrc so OIDC is used instead of token
-        run: rm -f /home/runner/work/_temp/.npmrc
+      - run: npm config set registry https://registry.npmjs.org/
 
       - run: npm publish --access public
