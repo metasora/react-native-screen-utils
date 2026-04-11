@@ -1,6 +1,6 @@
 {
   "name": "@metasora/react-native-screen-utils",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "React Native screen awake and brightness control modules for navigation and maps",
   "main": "./lib/module/index.js",
   "module": "./lib/module/index.js",
