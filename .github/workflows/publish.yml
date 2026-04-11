@@ -21,12 +21,13 @@ jobs:
 
       - run: npm i -g npm@latest
 
-      - run: npm --version
-
       - uses: oven-sh/setup-bun@v2
 
       - run: bun install --frozen-lockfile
 
       - run: bun run build
+
+      - name: Remove setup-node .npmrc so OIDC is used instead of token
+        run: rm -f /home/runner/work/_temp/.npmrc
 
       - run: npm publish --access public
