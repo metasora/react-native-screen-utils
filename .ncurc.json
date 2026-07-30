@@ -1,0 +1,5 @@
+{
+  "deep": true,
+  "reject": ["typescript"]
+}
+
