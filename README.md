@@ -130,6 +130,15 @@ function MapScreen() {
 - iOS 15.1+
 - Android API 24+
 
+## Example App
+
+A runnable demo lives under [`example/`](./example). It shows both use cases from this README:
+
+- **Navigation / Map** — `useScreenAwake()` + `useScreenBrightness()` on a focused screen
+- **QR / Barcode Scanner** — imperative `activate`/`deactivate` + brightness control
+
+See [`example/README.md`](./example/README.md) for run steps.
+
 ## Contributing
 
 Contributions are welcome! Feel free to open an issue or submit a pull request.
